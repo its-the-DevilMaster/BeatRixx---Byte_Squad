@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BeatRixx — Christmas Bounce</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- In-Game HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-pill">
+          <span class="label">SCORE</span>
+          <span id="hud-score">0</span>
+        </div>
+        <div class="hud-pill combo-pill" id="combo-box">
+          <span class="label">COMBO</span>
+          <span id="hud-combo">x1</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="world-badge">WORLD 1 · CHRISTMAS VILLAGE</div>
+        <div class="progress-track">
+          <div id="world-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-mute" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause" aria-label="Pause">⏸</button>
+      </div>
+    </div>
+
+    <!-- World Transition Banner -->
+    <div id="world-banner" class="hidden">
+      <span id="banner-sub">ENTERING</span>
+      <strong id="banner-title">FROZEN FOREST</strong>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="screen-home" class="overlay">
+      <div class="card hero-card">
+        <div class="festive-tag">✦ 5 SEAMLESS WORLDS ✦</div>
+        <h1 class="game-title">Beat<span>Rixx</span></h1>
+        <p class="subtitle">Christmas Bounce · Journey from the snowy village to the Frozen Sky Kingdom.</p>
+        <div class="world-chips">
+          <span>Village</span><span>Forest</span><span>Candy</span><span>Factory</span><span>Sky</span>
+        </div>
+        <div class="best-pill">BEST SCORE: <strong id="home-best">0</strong></div>
+        <div class="btn-group">
+          <button id="btn-play" type="button" class="btn btn-primary">▶️ PLAY</button>
+          <button id="btn-instructions" type="button" class="btn btn-secondary">? CONTROLS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div id="screen-instructions" class="overlay hidden">
+      <div class="card">
+        <h2>Controls &amp; Worlds</h2>
+        <ul class="instructions-list">
+          <li><span>🖱️ / 👆</span> <strong>Drag left &amp; right</strong> to steer your glowing red ball onto each square 3D tile.</li>
+          <li><span>⌨️</span> Use <strong>Arrow Keys</strong> or <strong>A / D</strong> on keyboard.</li>
+          <li><span>✦</span> The path splits into <strong>branching tiles</strong>—follow the glowing route to keep bouncing.</li>
+          <li><span>🌌</span> Reach <strong>100</strong>, <strong>250</strong>, <strong>450</strong>, and <strong>700</strong> points to pass through portals into new worlds.</li>
+          <li><span>❄️</span> One attempt: missing a tile ends the run.</li>
+        </ul>
+        <button id="btn-back-home" type="button" class="btn btn-primary">GOT IT</button>
+      </div>
+    </div>
+
+    <!-- Pause -->
+    <div id="screen-pause" class="overlay hidden">
+      <div class="card">
+        <h2>Paused</h2>
+        <p class="subtitle">Your journey continues right where you left off.</p>
+        <div class="btn-group">
+          <button id="btn-resume" type="button" class="btn btn-primary">▶️ RESUME</button>
+          <button id="btn-restart-pause" type="button" class="btn btn-secondary">↻ RESTART</button>
+          <button id="btn-home-pause" type="button" class="btn-ghost">⌂ HOME</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over -->
+    <div id="screen-gameover" class="overlay hidden">
+      <div class="card">
+        <div class="festive-tag over-tag" id="go-world-tag">CHRISTMAS VILLAGE</div>
+        <h2>Game Over</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="label">SCORE</span>
+            <strong id="go-score">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="label">BEST</span>
+            <strong id="go-best">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="label">MAX COMBO</span>
+            <strong id="go-combo">x1</strong>
+          </div>
+          <div class="stat-item">
+            <span class="label">WORLD</span>
+            <strong id="go-world">1 / 5</strong>
+          </div>
+        </div>
+        <div id="new-record-badge" class="hidden">★ NEW BEST SCORE! ★</div>
+        <div class="btn-group">
+          <button id="btn-replay" type="button" class="btn btn-primary">↻ PLAY AGAIN</button>
+          <button id="btn-home-go" type="button" class="btn btn-secondary">⌂ HOME</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
